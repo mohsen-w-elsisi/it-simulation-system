@@ -4,6 +4,7 @@
 #include "Ticket.h"
 #include "TicketQueue.h"
 #include "UrgentRequestsQueue.h"
+#include "CancellationQueue.h"
 
 class ITUnit
 {
@@ -11,6 +12,7 @@ class ITUnit
     TicketQueue normalTickets;
     TicketQueue specialisedTickets;
     UrgentRequestsQueue urgentTickets;
+    CancellationQueue cancellationQueue;
 
 public:
     ITUnit(DynamicArray<Technician> &technicians);

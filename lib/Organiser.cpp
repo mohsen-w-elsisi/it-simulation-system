@@ -3,6 +3,9 @@
 #include "Organiser.h"
 #include "ConfigLoader.h"
 #include "Ticket.h"
+#include "ITUnit.h"
+#include "Queue.h"
+#include "CancellationQueue.h"
 using namespace std;
 
 Organiser::Organiser() : itUnit(technicians) {}
@@ -22,6 +25,7 @@ void Organiser::initialise()
     tickets = std::move(config.tickets);
     cancellations = std::move(config.cancellations);
 
+    itUnit.loadCancellations(cancellations);
     ui.askOutputMode();
 
     srand(time(NULL));
@@ -29,20 +33,32 @@ void Organiser::initialise()
 
 void Organiser::run()
 {
-    while (completedTickets.length() + cancelledTickets.length() < tickets.length())
-    {
-        currentTIme++;
-        runTest();
+    int currentTIme = 1;
 
-        DynamicArray<Ticket *> emptyArray;
+    if (tickets.length() == 0 && itUnit.hasNoWork()) {
+        itUnit.finishTickets(currentTIme, completedTickets);
+        itUnit.processCancellations(currentTIme, cancelledTickets);
+        itUnit.assignTicketsToTechnicians(currentTIme);
+        ui.displaySystemStatus({
+            .currentTime = currentTIme,
+            .schedualedTickets = &emptyArray,
+            .completedTickets = &completedTickets,
+            .cancelledTickets = &cancelledTickets,
+            .technicians = &technicians,
+            .problems = &problems,
+            .locations = &locations,
+        });
+        return;
+    }
 
-        for (int i = 0; i < tickets.length(); i++)
-        {
-            if (!completedTickets.contains(&tickets[i]) && !cancelledTickets.contains(&tickets[i]))
-            {
-                emptyArray.pushBack(&tickets[i]);
-            }
+    while (!(requestIndex >= tickets.length() && itUnit.hasNoWork())){
+        itUnit.finishTickets(currentTIme, completedTickets);
+        while(requestIndex < tickets.length() && tickets[requestIndex].requestTime == currentTIme){
+            itUnit.queueTicket(&tickets[requestIndex]);
+            requestIndex++;
         }
+        itUnit.processCancellations(currentTIme, cancelledTickets);
+        itUnit.assignTicketsToTechnicians(currentTIme);
 
         ui.displaySystemStatus({
             .currentTime = currentTIme,
@@ -53,9 +69,31 @@ void Organiser::run()
             .problems = &problems,
             .locations = &locations,
         });
+
+        if (requestIndex >= tickets.length() && itUnit.hasNoWork()){break;}
+        currentTIme++;
     }
+
+    sortCompletedTickets(completedTickets);
 }
 
+void Organiser::sortCompletedTickets(LinkedList<const Ticket *> &completedTickets){
+    int size = completedTickets.length();
+    if (size < 2){return;}
+    bool sorted = true;
+    while (sorted){
+        sorted = false;
+        for (int i = 0; i < size - 1; i++){
+            Ticket* x = completedTickets[i];
+            Ticket* y = completedTickets[i+1];
+            if (x && y && (x->endTime > y->endTime || (x->endTime == y->endTime && x->id > y->id))){
+                completedTickets[i] = y;
+                completedTickets[i+1] = x;
+                sorted = true;
+            }
+        }
+    }
+}
 void Organiser::runTest()
 {
     int num = rand() % 100 + 1;

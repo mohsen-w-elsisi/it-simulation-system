@@ -14,12 +14,13 @@ class Organiser
     DynamicArray<string> locations;
     DynamicArray<ProblemType> problems;
 
-    LinkedList<Ticket *> completedTickets;
-    LinkedList<Ticket *> cancelledTickets;
+    LinkedList<const Ticket *> completedTickets;
+    LinkedList<const Ticket *> cancelledTickets;
 
     ITUnit itUnit;
     UserInterface ui;
 
+    int requestIndex = 0;
     int currentTIme = 0;
 
 public:
@@ -27,7 +28,7 @@ public:
 
     void initialise();
     void run();
-
+    void sortCompletedTickets(LinkedList<Ticket *> &completedTickets);
     void runTest();
 
 private:

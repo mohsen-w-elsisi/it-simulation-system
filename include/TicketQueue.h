@@ -17,6 +17,18 @@ public:
         return false;
     }
 
+    bool containsTicket(int id) const
+    {
+        Node<Ticket *> *cur = front;
+        while (cur != NULL)
+        {
+            if (cur->data->id == id)
+                return true;
+            cur = cur->next;
+        }
+        return false;
+    }
+
     void print() const
     {
         Node<Ticket *> *cur = front;

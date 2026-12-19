@@ -12,7 +12,6 @@ struct ProblemType
 
 struct Ticket
 {
-
     enum class Type
     {
         NORMAL,
@@ -24,7 +23,7 @@ struct Ticket
     Type type;
     int problemCode;
     int locationId;
-    int requestTime, assignmentTime;
+    int requestTime, assignmentTime, startTime, endTime;
     int urgencyLevel;
 
     inline int duration(const DynamicArray<ProblemType> problems) const

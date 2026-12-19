@@ -57,7 +57,7 @@ void ITUnit::processCancellations(int currentTime, LinkedList<const Ticket *> &c
         else {
             bool foundTicketTechnician = false;
             for (int i = 0; i < technicians.length(); i++){
-                Ticket *curr = technicians[i].getCurrentAssignment();
+                const Ticket *curr = technicians[i].getCurrentAssignment();
                 if (technicians[i].isAssigned() && curr && curr->type == Ticket::Type::NORMAL && curr->id == ticketToCancel->ticketId){
                     auto temp = technicians[i].finishAssignment();
                     cancelledTickets.pushBack(temp);

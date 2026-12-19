@@ -20,7 +20,7 @@ class ITUnit
 public:
     ITUnit(DynamicArray<Technician> &technicians);
     void queueTicket(Ticket *ticket);
-    void loadCancellations(const DynamicArray<Cancellation> &cancellations);
+    void loadCancellations(DynamicArray<Cancellation> &cancellations);
     void cancelTicket(int ticketId);
     void processCancellations(int currentTime, LinkedList<const Ticket *> &cancelledTickets);
     void assignTicketsToTechnicians(int currentTime);

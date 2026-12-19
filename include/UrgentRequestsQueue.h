@@ -7,16 +7,16 @@ class UrgentRequestsQueue : public PriorityQueue<Ticket *>
 {
 private:
     bool comesBefore(Ticket* a, Ticket* b) const {
-        if (a->getPriority() != b->getPriority())
-            return a->getPriority() > b->getPriority();
-        if (a->getQT() != b->getQT())
-            return a->getQT() < b->getQT();
-        return a->getID() < b->getID();
+        if (a->urgencyLevel != b->urgencyLevel)
+            return a->urgencyLevel > b->urgencyLevel;
+        if (a->requestTime != b->requestTime)
+            return a->requestTime < b->requestTime;
+        return a->id < b->id;
     }
 
 public:
    bool enqueue(Ticket* t) {
-        Node<Ticket*>* n = new Node<Ticket*>(t, t->getPriority());
+        Node<Ticket*>* n = new Node<Ticket*>(t, t->urgencyLevel);
 
         if (front == NULL || comesBefore(t, front->data)) {
             n->next = front;

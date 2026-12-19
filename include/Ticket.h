@@ -23,8 +23,9 @@ struct Ticket
     Type type;
     int problemCode;
     int locationId;
-    int requestTime, assignmentTime, startTime, endTime;
-    int urgencyLevel;
+    int requestTime, assignmentTime = 0, startTime = 0, endTime = 0;
+    int urgencyLevel = 0;
+    int technicianId = -1;
 
     inline int duration(const DynamicArray<ProblemType> problems) const
     {

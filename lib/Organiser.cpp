@@ -6,6 +6,7 @@
 #include "ITUnit.h"
 #include "Queue.h"
 #include "CancellationQueue.h"
+#include "OutputWriter.h"
 using namespace std;
 
 Organiser::Organiser() : itUnit(technicians) {}
@@ -48,6 +49,8 @@ void Organiser::run()
             .problems = &problems,
             .locations = &locations,
         });
+        OutputWriter::write("output.txt", tickets, completedTickets, cancelledTickets,
+                    technicians, locations.length(), 1);
         return;
     }
 
@@ -75,6 +78,8 @@ void Organiser::run()
     }
 
     sortCompletedTickets(completedTickets);
+    OutputWriter::write("output.txt", tickets, completedTickets, cancelledTickets,
+                    technicians, locations.length(), currentTIme);
 }
 
 void Organiser::sortCompletedTickets(LinkedList<const Ticket *> &completedTickets){

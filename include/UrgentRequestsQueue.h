@@ -5,10 +5,35 @@
 
 class UrgentRequestsQueue : public PriorityQueue<Ticket *>
 {
+private:
+    bool comesBefore(Ticket* a, Ticket* b) const {
+        if (a->getPriority() != b->getPriority())
+            return a->getPriority() > b->getPriority();
+        if (a->getQT() != b->getQT())
+            return a->getQT() < b->getQT();
+        return a->getID() < b->getID();
+    }
+
 public:
-    bool enqueue(Ticket *t)
-    {
-        return PriorityQueue<Ticket *>::enqueue(t, t->urgencyLevel);
+   bool enqueue(Ticket* t) {
+        Node<Ticket*>* n = new Node<Ticket*>(t, t->getPriority());
+
+        if (front == NULL || comesBefore(t, front->data)) {
+            n->next = front;
+            front = n;
+            if (rear == NULL)
+                rear = n;
+        } else {
+            Node<Ticket*>* cur = front;
+            while (cur->next != NULL && !comesBefore(t, cur->next->data))
+                cur = cur->next;
+            n->next = cur->next;
+            cur->next = n;
+            if (n->next == NULL)
+                rear = n;
+        }
+        count++;
+        return true;
     }
 
     bool removeByID(int id)

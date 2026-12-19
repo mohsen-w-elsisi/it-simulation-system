@@ -1,7 +1,8 @@
 #include "ITUnit.h"
 #include "Ticket.h"
 
-ITUnit::ITUnit(DynamicArray<Technician> &technicians) : technicians(technicians)
+ITUnit::ITUnit(DynamicArray<Technician> &technicians, const DynamicArray<ProblemType> &problems)
+    : technicians(technicians), problems(problems)
 {
 }
 
@@ -60,6 +61,7 @@ void ITUnit::processCancellations(int currentTime, LinkedList<const Ticket *> &c
                 const Ticket *curr = technicians[i].getCurrentAssignment();
                 if (technicians[i].isAssigned() && curr && curr->type == Ticket::Type::NORMAL && curr->id == ticketToCancel->ticketId){
                     auto temp = technicians[i].finishAssignment();
+                    const_cast<Ticket *>(temp)->endTime = currentTime;
                     cancelledTickets.pushBack(temp);
                     cancellationQueue.dequeue(ticketToCancel);
                     foundTicketTechnician = true;
@@ -100,7 +102,8 @@ void ITUnit::assignTicketsToTechnicians(int currentTime)
         tech->assign(t);
         t->assignmentTime = currentTime;
         t->startTime = currentTime;
-        t->endTime = currentTime + t->duration();
+        t->technicianId = tech->getId();
+        t->endTime = currentTime + t->duration(problems);
     }
     
     while (!specialisedTickets.isEmpty()){
@@ -111,7 +114,8 @@ void ITUnit::assignTicketsToTechnicians(int currentTime)
             tech->assign(t);
             t->assignmentTime = currentTime;
             t->startTime = currentTime;
-            t->endTime = currentTime + t->duration();
+            t->technicianId = tech->getId();
+            t->endTime = currentTime + t->duration(problems);
         }
         else break;
     }
@@ -124,7 +128,8 @@ void ITUnit::assignTicketsToTechnicians(int currentTime)
             tech->assign(t);
             t->assignmentTime = currentTime;
             t->startTime = currentTime;
-            t->endTime = currentTime + t->duration();
+            t->technicianId = tech->getId();
+            t->endTime = currentTime + t->duration(problems);
         }
         else break;         
     }

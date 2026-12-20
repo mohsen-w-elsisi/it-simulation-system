@@ -182,5 +182,6 @@ std::ostream &operator<<(std::ostream &stream, const LinkedList<T> &list)
 
 template class LinkedList<int>;
 template class LinkedList<Ticket *>;
+template class LinkedList<const Ticket *>;
 
 template std::ostream &operator<<(std::ostream &, const LinkedList<int> &);

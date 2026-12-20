@@ -8,7 +8,8 @@ int main()
     technicians.pushBack(Technician(1, Technician::Type::GENERAL));
     technicians.pushBack(Technician(2, Technician::Type::SPECIALISED));
 
-    ITUnit unit(technicians);
+    DynamicArray<ProblemType> problems;
+    ITUnit unit(technicians, problems);
 
     Ticket normal{101, Ticket::Type::NORMAL, 0, 1, 0, 0, 1};
     Ticket specialised{202, Ticket::Type::SPECIALISED, 1, 2, 0, 0, 2};

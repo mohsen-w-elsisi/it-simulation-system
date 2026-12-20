@@ -14,7 +14,7 @@ UserInterface::OutputMode UserInterface::askOutputMode()
         cout << "Select output mode (interactive [0], silent [1]): ";
         cin >> userResponse;
     }
-
+    cin.ignore(10000, '\n');
     outputMode = userResponse == "0" ? OutputMode::INTERACTIVE : OutputMode::SILENT;
 
     return outputMode;
@@ -49,6 +49,7 @@ void UserInterface::displaySystemStatus(const SystemStatusInfo &info)
 
 void UserInterface::waitforEnter()
 {
+    cout << "Press Enter to advance to the next minute." << endl;
     cin.get();
 }
 
@@ -56,13 +57,27 @@ void printTicketInfo(const Ticket &ticket, const DynamicArray<ProblemType> *prob
 
 void UserInterface::displaySchedualedTickets()
 {
-    cout << "Schedualed Tickets:" << endl;
-    for (int i = 0; i < sysInfo.schedualedTickets->length(); i++)
-    {
-        const Ticket *ticket = (*sysInfo.schedualedTickets)[i];
-        printTicketInfo(*ticket, sysInfo.problems, sysInfo.locations);
-    }
+    const char *labels[] = {"Waiting UR (priority, QT, RID): ", "Waiting SR (FCFS): ", "Waiting NR (FCFS): "};
+    Ticket::Type types[] = {Ticket::Type::URGENT, Ticket::Type::SPECIALISED, Ticket::Type::NORMAL};
 
+    for (int k = 0; k < 3; k++)
+    {
+        cout << labels[k];
+        bool any = false;
+        for (int i = 0; i < sysInfo.schedualedTickets->length(); i++)
+        {
+            const Ticket *ticket = (*sysInfo.schedualedTickets)[i];
+            if (ticket->type != types[k])
+                continue;
+            if (any)
+                cout << ", ";
+            cout << ticket->id;
+            any = true;
+        }
+        if (!any)
+            cout << "none";
+        cout << endl;
+    }
     cout << endl;
 }
 

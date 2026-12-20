@@ -10,6 +10,7 @@
 class ITUnit
 {
     DynamicArray<Technician> &technicians;
+    const DynamicArray<ProblemType> &problems;
     TicketQueue normalTickets;
     TicketQueue specialisedTickets;
     UrgentRequestsQueue urgentTickets;
@@ -18,7 +19,7 @@ class ITUnit
     Technician* findEmptyTech(Technician::Type type);
 
 public:
-    ITUnit(DynamicArray<Technician> &technicians);
+    ITUnit(DynamicArray<Technician> &technicians, const DynamicArray<ProblemType> &problems);
     void queueTicket(Ticket *ticket);
     void loadCancellations(DynamicArray<Cancellation> &cancellations);
     void cancelTicket(int ticketId);
@@ -26,4 +27,5 @@ public:
     void assignTicketsToTechnicians(int currentTime);
     void finishTickets(int currentTime, LinkedList<const Ticket *> &completedTickets);
     bool hasNoWork() const;
+    DynamicArray<Ticket *> getWaitingTickets() const;
 };

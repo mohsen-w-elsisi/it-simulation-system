@@ -16,8 +16,8 @@ public:
     {
         int currentTime;
         const DynamicArray<Ticket *> *schedualedTickets;
-        const LinkedList<Ticket *> *completedTickets;
-        const LinkedList<Ticket *> *cancelledTickets;
+        const LinkedList<const Ticket *> *completedTickets;
+        const LinkedList<const Ticket *> *cancelledTickets;
         const DynamicArray<Technician> *technicians;
         const DynamicArray<ProblemType> *problems;
         const DynamicArray<string> *locations;

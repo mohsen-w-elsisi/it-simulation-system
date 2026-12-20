@@ -156,3 +156,19 @@ bool ITUnit::hasNoWork() const{
     }
     return urgentTickets.isEmpty() && specialisedTickets.isEmpty() && normalTickets.isEmpty() && cancellationQueue.isEmpty() && assignedTechnician;
 }
+
+DynamicArray<Ticket *> ITUnit::getWaitingTickets() const
+{
+    DynamicArray<Ticket *> waiting;
+    Ticket *t = nullptr;
+    for (int i = 0; i < urgentTickets.getCount(); i++)
+        if (urgentTickets.getAt(i, t))
+            waiting.pushBack(t);
+    for (int i = 0; i < specialisedTickets.getCount(); i++)
+        if (specialisedTickets.getAt(i, t))
+            waiting.pushBack(t);
+    for (int i = 0; i < normalTickets.getCount(); i++)
+        if (normalTickets.getAt(i, t))
+            waiting.pushBack(t);
+    return waiting;
+}

@@ -9,17 +9,17 @@
 #include "OutputWriter.h"
 using namespace std;
 
-Organiser::Organiser() : itUnit(technicians) {}
+Organiser::Organiser() : itUnit(technicians, problems) {}
 
 void Organiser::initialise()
 {
     string configFileName = ui.askConfigFileName();
     AppConfig config = ConfigLoader(configFileName).load();
 
-    for (int i = 0; i < config.gtCount; i++)
-        technicians.pushBack(Technician(i, Technician::Type::GENERAL));
-    for (int i = config.gtCount; i < config.stCount + config.gtCount; i++)
+    for (int i = 1; i <= config.stCount; i++)
         technicians.pushBack(Technician(i, Technician::Type::SPECIALISED));
+    for (int i = config.stCount + 1; i <= config.stCount + config.gtCount; i++)
+        technicians.pushBack(Technician(i, Technician::Type::GENERAL));
 
     locations = std::move(config.locations);
     problems = std::move(config.problems);
@@ -35,11 +35,13 @@ void Organiser::initialise()
 void Organiser::run()
 {
     int currentTIme = 1;
+    DynamicArray<Ticket *> emptyArray;
 
     if (tickets.length() == 0 && itUnit.hasNoWork()) {
         itUnit.finishTickets(currentTIme, completedTickets);
         itUnit.processCancellations(currentTIme, cancelledTickets);
         itUnit.assignTicketsToTechnicians(currentTIme);
+        DynamicArray<Ticket *> waiting = itUnit.getWaitingTickets();
         ui.displaySystemStatus({
             .currentTime = currentTIme,
             .schedualedTickets = &emptyArray,
@@ -56,16 +58,17 @@ void Organiser::run()
 
     while (!(requestIndex >= tickets.length() && itUnit.hasNoWork())){
         itUnit.finishTickets(currentTIme, completedTickets);
+        sortCompletedTickets(completedTickets);
         while(requestIndex < tickets.length() && tickets[requestIndex].requestTime == currentTIme){
             itUnit.queueTicket(&tickets[requestIndex]);
             requestIndex++;
         }
         itUnit.processCancellations(currentTIme, cancelledTickets);
         itUnit.assignTicketsToTechnicians(currentTIme);
-
+        DynamicArray<Ticket *> waiting = itUnit.getWaitingTickets();
         ui.displaySystemStatus({
             .currentTime = currentTIme,
-            .schedualedTickets = &emptyArray,
+            .schedualedTickets = &waiting,
             .completedTickets = &completedTickets,
             .cancelledTickets = &cancelledTickets,
             .technicians = &technicians,
@@ -89,8 +92,8 @@ void Organiser::sortCompletedTickets(LinkedList<const Ticket *> &completedTicket
     while (sorted){
         sorted = false;
         for (int i = 0; i < size - 1; i++){
-            Ticket* x = completedTickets[i];
-            Ticket* y = completedTickets[i+1];
+            const Ticket* x = completedTickets[i];
+            const Ticket* y = completedTickets[i+1];
             if (x && y && (x->endTime > y->endTime || (x->endTime == y->endTime && x->id > y->id))){
                 completedTickets[i] = y;
                 completedTickets[i+1] = x;

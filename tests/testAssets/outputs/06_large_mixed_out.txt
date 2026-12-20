@@ -1,0 +1,43 @@
+FT RID QT WT ST AT TID LID
+4 1 1 0 1 1 3 1
+4 2 1 0 1 1 4 5
+7 3 1 0 1 1 5 1
+7 5 1 3 4 4 3 2
+7 6 1 3 4 4 4 2
+8 9 3 0 3 3 1 3
+8 10 3 0 3 3 2 5
+10 8 3 4 7 7 4 2
+11 7 1 6 7 7 3 4
+11 19 8 0 8 8 1 4
+13 11 5 2 7 7 5 3
+13 13 5 3 8 8 2 2
+13 21 9 1 10 10 4 3
+14 14 5 6 11 11 1 3
+15 12 5 6 11 11 3 3
+15 25 12 1 13 13 4 5
+16 18 8 5 13 13 2 5
+17 15 5 8 13 13 5 4
+17 17 7 8 15 15 3 5
+19 26 12 2 14 14 1 4
+21 20 8 7 15 15 4 5
+21 22 11 6 17 17 3 1
+21 30 16 0 16 16 2 5
+23 24 12 5 17 17 5 4
+24 27 12 9 21 21 3 2
+24 28 14 7 21 21 4 3
+25 31 18 1 19 19 1 4
+26 32 19 2 21 21 2 1
+27 34 19 4 23 23 5 5
+30 35 20 5 25 25 1 1
+
+Requests: 36 [NR: 23, SR: 9, UR: 4]
+Completed: 30 [NR: 17, SR: 9, UR: 4]
+Cancelled: 6
+Locations: 5
+Technicians: 5 [Specialist: 2, General: 3]
+Average waiting time: 3.47
+Average resolution time: 7.53
+Average busy time: 24.40
+Simulation time: 30
+Average utilisation: 81.33%
+Individual busy times: technician 1 = 27; technician 2 = 23; technician 3 = 23; technician 4 = 23; technician 5 = 26. Total = 122 minutes.

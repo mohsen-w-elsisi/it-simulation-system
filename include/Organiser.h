@@ -28,7 +28,7 @@ public:
 
     void initialise();
     void run();
-    void sortCompletedTickets(LinkedList<Ticket *> &completedTickets);
+    void sortCompletedTickets(LinkedList<const Ticket *> &completedTickets);
     void runTest();
 
 private:

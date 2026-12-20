@@ -11,3 +11,7 @@ Average busy time: 0.00
 Simulation time: 1
 Average utilisation: 0.00%
 Individual busy times: technician 1 = 0; technician 2 = 0; technician 3 = 0. Total = 0 minutes.
+
+Ticket counts by location:
+Location 1: 0
+Location 2: 0

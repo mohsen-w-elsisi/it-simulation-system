@@ -15,3 +15,7 @@ Average busy time: 7.00
 Simulation time: 13
 Average utilisation: 53.85%
 Individual busy times: technician 1 = 4; technician 2 = 10. Total = 14 minutes.
+
+Ticket counts by location:
+Location 1: 6
+Location 2: 3

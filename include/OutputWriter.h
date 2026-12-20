@@ -89,6 +89,15 @@ public:
             out << "none";
         out << ". Total = " << totalBusy << " minutes.\n";
 
+                out << "\nTicket counts by location:\n";
+        for (int l = 0; l < locationCount; l++)
+        {
+            int n = 0;
+            for (int i = 0; i < tickets.length(); i++)
+                if (tickets[i].locationId == l)
+                    n++;
+            out << "Location " << (l + 1) << ": " << n << "\n";
+        }
         out.close();
         return true;
     }
